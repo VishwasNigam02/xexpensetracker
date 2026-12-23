@@ -1,10 +1,21 @@
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { describeTotals } from "../categories";
 
 function ExpenseBarChart({ data }) {
   return (
-    <div className="panel">
+    <div
+      className="panel"
+      role="img"
+      aria-label={`Top expenses: ${describeTotals(data)}`}
+    >
       <ResponsiveContainer width="100%" height={260}>
-        <BarChart data={data} layout="vertical" margin={{ right: 16 }}>
+        <BarChart
+          data={data}
+          layout="vertical"
+          margin={{ right: 16 }}
+          accessibilityLayer={false}
+          aria-hidden="true"
+        >
           <XAxis type="number" hide />
           <YAxis
             type="category"

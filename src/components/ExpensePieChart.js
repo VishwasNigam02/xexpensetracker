@@ -1,4 +1,5 @@
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer } from "recharts";
+import { describeTotals } from "../categories";
 
 const RADIAN = Math.PI / 180;
 
@@ -21,9 +22,13 @@ const renderLabel = ({ cx, cy, midAngle, outerRadius, percent }) => {
 
 function ExpensePieChart({ data }) {
   return (
-    <div className="pie-chart">
+    <div
+      className="pie-chart"
+      role="img"
+      aria-label={`Expenses by category: ${describeTotals(data)}`}
+    >
       <ResponsiveContainer width="100%" height={220}>
-        <PieChart>
+        <PieChart accessibilityLayer={false} aria-hidden="true">
           <Pie
             data={data}
             dataKey="total"
@@ -31,13 +36,17 @@ function ExpensePieChart({ data }) {
             outerRadius={80}
             label={renderLabel}
             labelLine={false}
+            rootTabIndex={-1}
             isAnimationActive={false}
           >
             {data.map(({ name, color }) => (
               <Cell key={name} fill={color} />
             ))}
           </Pie>
-          <Legend iconType="rect" />
+          <Legend
+            iconType="rect"
+            formatter={(name) => <span className="legend-label">{name}</span>}
+          />
         </PieChart>
       </ResponsiveContainer>
     </div>

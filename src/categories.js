@@ -18,3 +18,7 @@ export const getTotalsByCategory = (expenses) =>
       .filter((expense) => expense.category === value)
       .reduce((sum, expense) => sum + expense.price, 0),
   }));
+
+// Text version of the charts for screen readers
+export const describeTotals = (totals) =>
+  totals.map(({ name, total }) => `${name} ₹${total}`).join(", ");
