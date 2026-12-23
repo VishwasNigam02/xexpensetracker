@@ -43,6 +43,12 @@ function App() {
   };
 
   const handleSaveExpense = (details) => {
+    // "required" on the input still accepts a title made only of spaces
+    if (!details.title) {
+      enqueueSnackbar("Please enter a title", { variant: "error" });
+      return;
+    }
+
     // When editing, the old price goes back to the wallet first
     const available = roundMoney(balance + (editingExpense?.price ?? 0));
 

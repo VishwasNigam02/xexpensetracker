@@ -23,7 +23,11 @@ function ExpenseForm({ expense, onClose, onSubmit }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    onSubmit({ ...form, price: Number(form.price) });
+    onSubmit({
+      ...form,
+      title: form.title.trim(),
+      price: Number(form.price),
+    });
   };
 
   return (
